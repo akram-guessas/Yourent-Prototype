@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouRent — Enregistrement des baux (MyRent + IRISbox) — Prototype V5 (19.1) · révision 2 · validation · IMP/2612-4205</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body class="frame">
+<header class="pbar" aria-label="Commandes du prototype (hors YouRent)">
+  <div class="pbar_row">
+    <div class="pbar_title">Validation — Enregistrement des baux MyRent + IRISbox <small>Prototype V5 · YouRent 19.1 · IMP/2612-4205 · seulement ce qui change · écrans en anglais · données de démo · rien n'est envoyé</small></div>
+    <button type="button" class="pbar_btn" data-a="reset" title="Remet les écrans à zéro. Vos décisions sont gardées.">&#8634; Recommencer la démo</button>
+  </div>
+  <div class="pbar_row"><nav class="pbar_scenes pbar_rev" aria-label="Validation" id="rev_nav"></nav></div>
+  <div class="pbar_row" id="screen_row"></div>
+  <div class="pbar_chg" id="chg"></div>
+</header>
+<div class="app">
+  <div id="stage"><iframe id="odoo" title="Écran YouRent 19.1 (DOM et CSS capturés)"></iframe><div id="pins"></div></div>
+  <main id="scene"></main>
+</div>
+<div id="dlg"></div>
+<div id="popc"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="odoo/odoo_css.js"></script>
+<script src="data/dom.js"></script>
+<script src="data/img.js"></script>
+<script src="data/shell_img.js"></script>
+<script src="odoo_frame.js"></script>
+<script src="content.js"></script>
+<script src="validation.js"></script>
+<script src="vsys.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

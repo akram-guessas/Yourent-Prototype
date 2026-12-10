@@ -1,0 +1,56 @@
+Guide de validation
+
+Enregistrement des baux MyRent et IRISbox — prototype v5 (tâche IMP/2612-4205).
+
+De quoi s'agit-il ?
+
+Une maquette cliquable de l'enregistrement des baux dans YouRent : MyRent (SPF Finances, toute la Belgique) et IRISbox (Région bruxelloise). Les écrans du produit sont en anglais, comme YouRent. Les données sont fictives et rien n'est envoyé à aucune autorité.
+
+Ce qu'on vous demande
+
+Dire Oui ou Non à 5 points (4 propositions et 1 comportement qui attend la confirmation du fournisseur IRISbox), avec un commentaire si vous voulez. Les décisions déjà prises et les corrections sans décision sont listées dans les pages « Décisions du PM appliquées » et « Informations ».
+
+Combien de temps ?
+
+Environ 10 à 15 minutes. Vos réponses sont gardées dans ce navigateur : vous pouvez vous arrêter et reprendre plus tard.
+
+En 3 étapes
+Indiquez votre nom ci-dessous (une seule fois).
+Suivez le parcours : à chaque écran, le panneau de droite « Points à valider de cette étape » montre les points ; décidez-y. Les badges numérotés sur les écrans (par exemple V-07) ouvrent leur point.
+Envoyez vos décisions : copiez le résumé ou téléchargez le fichier, et transmettez-le.
+Votre nom
+Votre rôle (facultatif)
+0 / 5 décidés
+Commencer le parcours →
+Voir toutes les décisions
+Les points, étape par étape
+Le bail · onglet Onboarding
+ouvrir l'écran
+P2
+Bruxelles reconnu par la région du bien
+À valider
+À décider
+Le formulaire MyRent
+ouvrir l'écran
+P1
+Un seul formulaire au lieu de cinq étapes
+À valider
+À décider
+P5
+Les « barres de progression » de votre commentaire général
+À valider
+À décider
+Le formulaire IRISbox
+ouvrir l'écran
+P3
+V-26 · Adresse du bâtiment à localiser avant « Finalize » sur IRISbox
+Tiers
+À décider
+Mise en service
+ouvrir l'écran
+P4
+Installation automatique : seulement pour les sociétés belges
+À valider
+À décider
+
+Synthèse des relecteurs (auteur)

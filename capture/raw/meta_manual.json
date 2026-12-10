@@ -1,0 +1,20 @@
+{
+ "log": [
+  {
+   "name": "select_menu_open",
+   "note": "Registration mode select menu open",
+   "url": "http://localhost:8400/odoo/action-456/21/action-501/new"
+  },
+  {
+   "name": "new_myrent_manual_registration_info",
+   "note": "New unsaved myrent registration, manual mode, tab Registration Info",
+   "url": "http://localhost:8400/odoo/action-456/21/action-501/new"
+  },
+  {
+   "name": "new_irisbox_manual_registration_info",
+   "note": "New unsaved irisbox registration, manual mode, tab Registration Info",
+   "url": "http://localhost:8400/odoo/action-456/21/action-501/new"
+  }
+ ],
+ "blocked": []
+}

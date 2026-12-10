@@ -1,0 +1,68 @@
+{
+ "requests": [
+  "file:///home/akram-guessas/WorkDir/Yourent/story_visualizer/myrent-irisbox-e2e/prototype_v5/prototype_myrent_irisbox_v5.",
+  "file:///home/akram-guessas/WorkDir/Yourent/story_visualizer/myrent-irisbox-e2e/prototype_v5/prototype_myrent_irisbox_v5."
+ ],
+ "errors": [],
+ "landing_scene": "guide",
+ "after_start_scene": "{\"scene\":\"lease\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"blocked\"},\"tab\":{},\"addr\":null,\"sigSet\":false}",
+ "decisions_text": "Toutes les décisions\n0 / 5 décidés\nTous (5)\nÀ décider (5)\nOui (0)\nNon (0)\nAvec commentaire (0)\nTout déplier\nTout replier\nÀ valider 4 points\n\nAcceptez-vous la proposition ?\n\nReplier ▲\nP1\nÀ valider\nÀ décider\nUn seul formulaire au lieu de cinq étapes\nAUJOURD'HUI (19.1)\n\nVous aviez dit oui à un formulaire en 5 étapes, chaque étape validée (V-05). Le responsable du produit demande plutôt un seul formulaire, construit comme le formulaire du bail : c'est déjà le cas du formulaire 19.1.\n\nPROPOSITION\n\nLe formulaire 19.1 reste tel quel : un seul formulaire avec ses onglets, sans assistant ni étapes. Votre raison est gardée : chaque information qui manque ou qui ne sera pas envoyée devient un badge d'alerte au-dessus du titre. Le survol du badge dit quoi corriger ; le clic ouvre la fenêtre existante (locataire, dates du bail, compteur) ou le champ du formulaire (bailleur, adresse du bien, document).\n\nPOURQUOI\n\nErgonomie Moins de clics, et le même modèle que le bail : l'utilisateur voit tout de suite ce qui bloque et va directement à la correction.\n\nVoir dans le prototype →\nSI REFUSÉ\n\nUn assistant en 5 étapes (Information → Confirmation) est à concevoir avec le design system ; il n'existe pas aujourd'hui.\n\nVOTRE DÉCISION\nOui\nNon\nCOMMENTAIRE (FACULTATIF)\nRéférences techniques\nReplier ▲\nP2\nÀ valider\nÀ décider\nBruxelles reconnu par la région du bien\nAUJOURD'HUI (19.1)\n\nLe bouton IRISbox du bail s'affiche quand la région du bien est « Brussels ». Cette région est remplie à partir du code postal (1000 à 1299) quand l'adresse est saisie ou normalisée. Une région vide ou choisie à la main autrement n'est pas reconnue (c'est le cas des biens de démonstration).\n\nPROPOSITION\n\nGarder cette règle comme elle marche aujourd'hui : un bien est à Bruxelles si sa région est Bruxelles, région déduite du code postal 1000–1299. Le même test sert pour V-01 (IRISbox seulement pour un bien à Bruxelles).\n\nPOURQUOI\n\nObligation légale IRISbox ne concerne que les baux d'habitation bruxellois : YouRent doit savoir où se trouve le bien (votre question après V-17).\n\nVoir dans le prototype →\nSI REFUSÉ\n\nIl faut une autre source : par exemple une case « à Bruxelles » sur le bien, à remplir par l'utilisateur.\n\nVOTRE DÉCISION\nOui\nNon\nCOMMENTAIRE (FACULTATIF)\nRéférences techniques\nReplier ▲\nP4\nÀ valider\nÀ décider\nInstallation automatique : seulement pour les sociétés belges\nAUJOURD'HUI (19.1)\n\nMyRent et IRISbox s'installent à la main. Vous avez demandé (V-01) qu'ils soient installés pour tous les clients.\n\nPROPOSITION\n\nLes deux modules s'installent tout seuls dans toute base qui a une société belge (réglage standard d'Odoo par pays). Une base sans société belge ne les reçoit pas. À savoir : les fichiers de certificat du module sont alors installés dans chaque base belge.\n\nPOURQUOI\n\nLimite technique MyRent et IRISbox ne servent qu'aux biens situés en Belgique. « Tous les clients » devient « tous les clients belges ».\n\nPas d'écran dans le prototype pour ce point.\nSI REFUSÉ\n\nInstallation pour tous les clients, même hors de Belgique (les boutons restent cachés pour un bien hors de Belgique), ou installation à la main comme aujourd'hui.\n\nVOTRE DÉCISION\nOui\nNon\nCOMMENTAIRE (FACULTATIF)\nRéférences techniques\nReplier ▲\nP5\nÀ valider\nÀ décider\nLes « barres de progression » de votre commentaire général\nAUJOURD'HUI (19.1)\n\nVotre commentaire : le design doit suivre le reste de l'outil, « barres de progression comprises ». Le formulaire 19.1 a une seule barre : la barre d'état en haut à droite (Draft → Sent → Rejected → Registered), comme le bail.\n\nPROPOSITION\n\nGarder seulement cette barre d'état. Répondez Oui si c'est ce que vous vouliez dire. Sinon répondez Non et dites en commentaire de quelles barres vous parliez (par exemple les étapes numérotées du bail en brouillon).\n\nPOURQUOI\n\nErgonomie Ne rien ajouter que le design system n'a pas, sans savoir ce que vous attendez.\n\nVoir dans le prototype →\nSI REFUSÉ\n\nNous ajouterons la barre que vous décrirez, avec le développeur de l'interface.\n\nVOTRE DÉCISION\nOui\nNon\nCOMMENTAIRE (FACULTATIF)\nRéférences techniques\nEn attente d'un tiers 1 points\n\nLe comportement dépend d'un fait que le fournisseur IRISbox doit confirmer. Vous décidez du comportement proposé SI le fait est confirmé.\n\nReplier ▲\nP3\nEn attente d'un tiers\nÀ décider\nV-26 · Adresse du bâtiment à localiser avant « Finalize » sur IRISbox\nCE QUE L'ON SAIT\n\nLe 8 décembre, un vrai test sur le serveur de test IRISbox : le brouillon a été accepté, puis « Finalize » a été refusé avec « The bestAddressId of the building address is missing ».\n\nSource : Test réel du 8 décembre 2026, serveur de test IRISbox (référence de test LR-261208-230053).\n\nCE QUI RESTE INCERTAIN\n\nLa règle exacte : IRISbox semble vouloir l'adresse trouvée dans le registre bruxellois des adresses (ou une adresse marquée « saisie à la main »). Ni la documentation ni le module ne le disent.\n\nQUI DOIT CONFIRMER\n\nLe fournisseur IRISbox\n\nAUJOURD'HUI (19.1)\n\nL'utilisateur reçoit un message brut en anglais (fenêtre « Invalid Operation »). Il ne peut rien corriger dans YouRent et la fiche reste « Sent » : le bail n'est donc pas enregistré.\n\nCOMPORTEMENT PROPOSÉ SI C'EST CONFIRMÉ\n\nLe but : que l'enregistrement IRISbox aboutisse, au lieu de rester bloqué en « Sent ». Avant « Finalize », si l'adresse du bâtiment n'est pas reconnue, un badge « Building address to locate » apparaît. Le survol explique pourquoi ; le clic ouvre l'adresse du bien (le champ adresse existant) pour vérifier rue, numéro et boîte. Rien d'autre n'est ajouté.\n\nPOURQUOI\n\nLimite technique Sans cela, « Finalize » échoue chez IRISbox et le bail reste non enregistré, sans que l'utilisateur sache quoi faire.\n\nVoir dans le prototype →\nSI REFUSÉ\n\n« Finalize » reste disponible et peut être refusé par IRISbox ; le texte du refus est au moins montré (badge et historique).\n\nVOTRE DÉCISION SUR LE COMPORTEMENT PROPOSÉ\nOui\nNon\nCOMMENTAIRE (FACULTATIF)\nRéférences techniques\nCommentaire général\nCe qui ne change pas\nFormulaire 19.1\tMêmes onglets",
+ "vgo_P1": "{\"scene\":\"myrent\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"blocked\"},\"tab\":{\"myrent:blocked\":\"Registration Data\"},\"addr\":null,\"sigSet\":false} pins=[{\"key\": \"badges\", \"n\": 1, \"off\": false}, {\"key\": \"more\", \"n\": 2, \"off\": false}, {\"key\": \"deadline\", \"n\": 3, \"off\": true}, {\"key\": \"chatter\", \"n\": 4, \"off\": false}, {\"key\": \"statusbar\", \"n\": 5, \"off\": false}]",
+ "vgo_P2": "{\"scene\":\"lease\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"blocked\"},\"tab\":{\"myrent:blocked\":\"Registration Data\"},\"addr\":null,\"sigSet\":false} pins=[{\"key\": \"lease_buttons\", \"n\": 1, \"off\": false}, {\"key\": \"lease_iris\", \"n\": 2, \"off\": false}]",
+ "vgo_P3": "{\"scene\":\"irisbox\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"locate\"},\"tab\":{\"myrent:blocked\":\"Registration Data\"},\"addr\":null,\"sigSet\":false} pins=[{\"key\": \"locate\", \"n\": 1, \"off\": false}, {\"key\": \"chatter\", \"n\": 2, \"off\": false}]",
+ "vgo_P5": "{\"scene\":\"myrent\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"locate\"},\"tab\":{\"myrent:blocked\":\"Registration Data\"},\"addr\":null,\"sigSet\":false} pins=[{\"key\": \"badges\", \"n\": 1, \"off\": false}, {\"key\": \"more\", \"n\": 2, \"off\": false}, {\"key\": \"deadline\", \"n\": 3, \"off\": true}, {\"key\": \"chatter\", \"n\": 4, \"off\": false}, {\"key\": \"statusbar\", \"n\": 5, \"off\": false}]",
+ "textareas": 6,
+ "download_name": "validation_myrent-irisbox_v5_relecteur-test_2026-12-09.json",
+ "json_keys": [
+  "format",
+  "project",
+  "version",
+  "task",
+  "title",
+  "reviewer",
+  "date",
+  "progress",
+  "points",
+  "general"
+ ],
+ "json_points": [
+  {
+   "id": "P1",
+   "decision": "oui",
+   "comment": "Commentaire de test : la région peut être vide.",
+   "title": "Un seul formulaire au lieu de cinq étapes"
+  },
+  {
+   "id": "P2",
+   "decision": "non",
+   "comment": "",
+   "title": "Bruxelles reconnu par la région du bien"
+  },
+  {
+   "id": "P3",
+   "decision": "oui",
+   "comment": "",
+   "title": "V-26 · Adresse du bâtiment à localiser avant « Finalize » sur IRISbox"
+  },
+  {
+   "id": "P4",
+   "decision": "oui",
+   "comment": "",
+   "title": "Installation automatique : seulement pour les sociétés belges"
+  },
+  {
+   "id": "P5",
+   "decision": "non",
+   "comment": "",
+   "title": "Les « barres de progression » de votre commentaire général"
+  }
+ ],
+ "json_reviewer": {
+  "name": "Relecteur Test",
+  "role": ""
+ },
+ "before_reload": "{\"scene\":\"irisbox\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"locate\"},\"tab\":{\"myrent:blocked\":\"Registration Data\"},\"addr\":null,\"sigSet\":false}",
+ "after_reload_state": "{\"scene\":\"guide\",\"mode\":\"prop\",\"cs\":{\"lease\":\"bru_new\",\"myrent\":\"blocked\",\"irisbox\":\"blocked\"},\"tab\":{},\"addr\":null,\"sigSet\":false}",
+ "after_reload_answers": "{\"name\":\"Relecteur Test\",\"role\":\"\",\"dec\":{\"P1\":{\"d\":\"oui\",\"c\":\"Commentaire de test : la région peut être vide.\",\"subs\":{}},\"P2\":{\"d\":\"non\",\"c\":\"\",\"subs\":{}},\"P3\":{\"d\":\"oui\",\"c\":\"\",\"subs\":{}},\"P4\":{\"d\":\"oui\",\"c\":\"\",\"subs\":{}},\"P5\":{\"d\":\"non\",\"c\":\"\",\"subs\":{}}},\"general\":\"\",\"panel\":true,\"updated\":\"2026-12-09T21:58:18.466Z\"}",
+ "progress": "5 / 5 décidés"
+}
