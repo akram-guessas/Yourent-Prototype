@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Robot user vs human analysis: lease registration</title><style>
+:root{color-scheme:light dark;--bg:#fbfbfa;--fg:#1d2128;--mut:#5b6472;--line:#dfe2e6;--card:#fff;--head:#f1f3f5;--acc:#1f5fa8;
+--ok:#1f7a3a;--okb:#e3f3e7;--mid:#8a5a00;--midb:#fbf0d9;--bad:#a8231f;--badb:#fbe4e2;--inf:#1f5fa8;--infb:#e2ecf8}
+@media(prefers-color-scheme:dark){:root{--bg:#15181d;--fg:#e4e7eb;--mut:#a3abb7;--line:#343a44;--card:#1d2128;--head:#252a32;--acc:#8ab8f0;
+--ok:#7fd49a;--okb:#1d3526;--mid:#e8c277;--midb:#3a2f17;--bad:#f2a19c;--badb:#3d1f1d;--inf:#8ab8f0;--infb:#1c2b3e}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px 18px 64px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--card);font-size:14px}
+nav.top a{color:var(--acc);text-decoration:none}nav.top a:hover{text-decoration:underline}nav.top b{margin-right:6px}
+a{color:var(--acc)}h1{font-size:24px;line-height:1.25;margin:18px 0 6px}h2{font-size:19px;margin:34px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 6px}
+.note{border:1px solid var(--line);border-left:4px solid var(--mid);background:var(--card);border-radius:8px;padding:10px 14px;margin:14px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:600;position:sticky;top:0}tr:last-child td{border-bottom:0}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--head);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+td,p,li{overflow-wrap:anywhere}td:first-child{white-space:nowrap}
+details.toc{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 14px;margin:12px 0}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ol{margin:8px 0;padding-left:22px;columns:2;column-gap:28px}@media(max-width:640px){details.toc ol{columns:1}}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--mut)}
+.v{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.v-found{background:var(--okb);color:var(--ok)}.v-raised{background:var(--infb);color:var(--inf)}.v-partly{background:var(--midb);color:var(--mid)}.v-missed{background:var(--badb);color:var(--bad)}
+footer{margin-top:40px;color:var(--mut);font-size:13px}
+</style></head><body><nav class="top"><b>Régis audit</b><a href="../index.html">Summary</a><a href="../prototype/index.html">Prototype</a><a href="../report/index.html">Final report (FR)</a><a href="../comparison/index.html" aria-current="page">Comparison</a></nav><main><h1>Robot user vs human analysis: lease registration (federal and Brussels regional), three training rounds</h1><div class="note"><b>Limit (read first).</b> The scenarios of round 1 were <b>not</b> written blind to the human analysis: their author had read it. So this score over-states what a fully blind run would give. The next audit (another feature) is the first fully blind test. Other limits are on the <a href="../index.html#limits">summary page</a>.</div><p>Verdicts: <span class="v v-found">found</span> full weight; <span class="v v-raised">raised</span> half weight (full weight for a decision); <span class="v v-partly">partly</span> half weight; <span class="v v-missed">missed</span> 0.</p>
+<p>A human team analysed the lease-registration feature first; their conclusions form a reference of 69 weighted points (weight 3 core, 2 important, 1 detail). After each training round, the robot user's report was scored against that reference. Verdicts: found (full weight), raised (half weight; full weight for a decision), partly (half weight), missed (0). Target: 80 % of the weighted points.</p>
+<h2 id="totals-per-round">Totals per round</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>round</th>
+<th>sessions (cumulative)</th>
+<th>earned / 140</th>
+<th>%</th>
+<th>target 80 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>8</td>
+<td>55.5</td>
+<td>39.6</td>
+<td>not reached</td>
+</tr>
+<tr>
+<td>2</td>
+<td>19</td>
+<td>80</td>
+<td>57.1</td>
+<td>not reached</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23</td>
+<td>102</td>
+<td>72.9</td>
+<td>not reached</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="split-by-kind-earned-max">Split by kind (earned / max)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>kind</th>
+<th>round 1</th>
+<th>round 2</th>
+<th>round 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>product issue</td>
+<td>36/90 (40.0 %)</td>
+<td>53.5/90 (59.4 %)</td>
+<td>70/90 (77.8 %)</td>
+</tr>
+<tr>
+<td>improvement</td>
+<td>7.5/27 (27.8 %)</td>
+<td>13/27 (48.1 %)</td>
+<td>13/27 (48.1 %)</td>
+</tr>
+<tr>
+<td>legal</td>
+<td>12/14 (85.7 %)</td>
+<td>13/14 (92.9 %)</td>
+<td>13/14 (92.9 %)</td>
+</tr>
+<tr>
+<td>decision</td>
+<td>0/9 (0.0 %)</td>
+<td>0.5/9 (5.6 %)</td>
+<td>6/9 (66.7 %)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="split-by-how-a-point-can-be-discovered-a-point-counts-in-each-way-earned-max">Split by how a point can be discovered (a point counts in each way; earned / max)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>way</th>
+<th>round 1</th>
+<th>round 2</th>
+<th>round 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>using the product</td>
+<td>30/83 (36.1 %)</td>
+<td>43/83 (51.8 %)</td>
+<td>57/83 (68.7 %)</td>
+</tr>
+<tr>
+<td>reading the code</td>
+<td>36.5/96 (38.0 %)</td>
+<td>56.5/96 (58.9 %)</td>
+<td>69.5/96 (72.4 %)</td>
+</tr>
+<tr>
+<td>legal research</td>
+<td>15/19 (78.9 %)</td>
+<td>17/19 (89.5 %)</td>
+<td>17/19 (89.5 %)</td>
+</tr>
+<tr>
+<td>owner decision only</td>
+<td>0/9 (0.0 %)</td>
+<td>0.5/9 (5.6 %)</td>
+<td>6/9 (66.7 %)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verdict-counts">Verdict counts</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>round</th>
+<th>found</th>
+<th>raised</th>
+<th>partly</th>
+<th>missed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>15</td>
+<td>5</td>
+<td>16</td>
+<td>33</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22</td>
+<td>11</td>
+<td>19</td>
+<td>17</td>
+</tr>
+<tr>
+<td>3</td>
+<td>34</td>
+<td>11</td>
+<td>18</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="point-by-point">Point by point</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>point</th>
+<th>kind</th>
+<th>weight</th>
+<th>round 1</th>
+<th>round 2</th>
+<th>round 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K-01</td>
+<td>Registration entry point on non-housing leases</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-02</td>
+<td>Registration block for properties abroad</td>
+<td>improvement</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-03</td>
+<td>Content of the blocking warning on drafts</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-04</td>
+<td>How blocking problems are listed and fixed</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-05</td>
+<td>Behaviour of the warning widget</td>
+<td>improvement</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+</tr>
+<tr>
+<td>K-06</td>
+<td>Registration time limit and its warnings</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-07</td>
+<td>Legal registration delay and its start date</td>
+<td>legal</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-08</td>
+<td>History of a registration record</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-09</td>
+<td>A tax checkbox on the federal form</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-10</td>
+<td>Federal documents after sending</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-11</td>
+<td>Status shown after a refusal</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-12</td>
+<td>Regional form: signature date and meter data</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+</tr>
+<tr>
+<td>K-13</td>
+<td>Electricity meter field on the regional form</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-14</td>
+<td>Final regional submission and building address</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-15</td>
+<td>Buttons in manual registration mode</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-16</td>
+<td>Street and number sent to the federal platform</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-17</td>
+<td>Address fields sent to the regional platform</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-18</td>
+<td>Pre-filled values of the public tenant signup form</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-19</td>
+<td>Landlord address after registration</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-20</td>
+<td>Which lease parties are declared as tenants</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-21</td>
+<td>Highlighted tenant rows on the registration form</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-22</td>
+<td>Visibility of uploaded registration files</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-23</td>
+<td>Lease attachments when sending</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-24</td>
+<td>Regional real-estate type field</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-25</td>
+<td>Requester link on a new registration</td>
+<td>product issue</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-26</td>
+<td>Availability of the registration modules</td>
+<td>improvement</td>
+<td>3</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+</tr>
+<tr>
+<td>K-27</td>
+<td>Outgoing calls to the authorities</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-28</td>
+<td>Reading the regional registration reference</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-29</td>
+<td>Partial failure during a send</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-30</td>
+<td>Data sent at regional finalisation</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-31</td>
+<td>Updating tenant lists on the regional platform</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+</tr>
+<tr>
+<td>K-32</td>
+<td>Credentials handling</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-33</td>
+<td>Address checks before sending</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-34</td>
+<td>How addresses are entered upstream</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-35</td>
+<td>Existing addresses in customer databases</td>
+<td>improvement</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-36</td>
+<td>Address autocomplete result</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-37</td>
+<td>Wording of missing-information messages</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-38</td>
+<td>Side effects of editing the registration form</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-39</td>
+<td>Checks applied to regional registrations</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-40</td>
+<td>Regional validation timing and required data</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-41</td>
+<td>Completing a manual registration</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+</tr>
+<tr>
+<td>K-42</td>
+<td>Error messages when sending fails</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-43</td>
+<td>Inventory document sent to the federal platform</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-44</td>
+<td>Choice of test or production server</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-45</td>
+<td>Requester identity on regional filings</td>
+<td>product issue</td>
+<td>2</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-46</td>
+<td>Requester entry dialog</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-47</td>
+<td>When the regional button appears</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-48</td>
+<td>Access rights around registrations</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-49</td>
+<td>Status and document buttons visibility</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-50</td>
+<td>Translation of registration screens</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-51</td>
+<td>Registration list on the lease form</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-52</td>
+<td>Deleting or cancelling registrations</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-53</td>
+<td>Layout and help texts of the form</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-54</td>
+<td>Minor payload and loading details</td>
+<td>product issue</td>
+<td>1</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-55</td>
+<td>Lease parties changing after preparation</td>
+<td>improvement</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-56</td>
+<td>Which platforms apply to Brussels housing</td>
+<td>legal</td>
+<td>3</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-57</td>
+<td>Platform per region and lease type</td>
+<td>legal</td>
+<td>2</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-58</td>
+<td>Obligations for commercial and mixed leases</td>
+<td>legal</td>
+<td>2</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-59</td>
+<td>Who may or must file</td>
+<td>legal</td>
+<td>1</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-60</td>
+<td>Consequences of registering late</td>
+<td>legal</td>
+<td>1</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-61</td>
+<td>Data and documents required by the region</td>
+<td>legal</td>
+<td>1</td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-62</td>
+<td>Changing a regional registration afterwards</td>
+<td>legal</td>
+<td>1</td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-63</td>
+<td>Structure of the registration screen</td>
+<td>decision</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+<tr>
+<td>K-64</td>
+<td>Policy for repairing existing addresses</td>
+<td>decision</td>
+<td>2</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+</tr>
+<tr>
+<td>K-65</td>
+<td>How a property counts as Brussels</td>
+<td>decision</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-66</td>
+<td>Scope of registration warnings</td>
+<td>decision</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-found">found</span></td>
+</tr>
+<tr>
+<td>K-67</td>
+<td>Legal explanations on the screens</td>
+<td>decision</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-68</td>
+<td>What stays as today</td>
+<td>decision</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-partly">partly</span></td>
+<td><span class="v v-partly">partly</span></td>
+</tr>
+<tr>
+<td>K-69</td>
+<td>Portal access to the registration proof</td>
+<td>decision</td>
+<td>1</td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-missed">missed</span></td>
+<td><span class="v v-raised">raised</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes: the robot's report is cumulative over the rounds. One reference point concerns a provider-side defect later confirmed by the provider; the robot's conclusion matched that newer evidence and was scored found. Scores are training measurements on a test bench, not a product quality rate.</p></main></body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Régis audit: lease registration</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfbfa;--fg:#1d2128;--mut:#5b6472;--line:#dfe2e6;--card:#fff;--head:#f1f3f5;--acc:#1f5fa8;--bar:#3b6fb0;--tgt:#a8231f;
+--ok:#1f7a3a;--okb:#e3f3e7;--mid:#8a5a00;--midb:#fbf0d9}
+@media(prefers-color-scheme:dark){:root{--bg:#15181d;--fg:#e4e7eb;--mut:#a3abb7;--line:#343a44;--card:#1d2128;--head:#252a32;--acc:#8ab8f0;--bar:#6f9fdc;--tgt:#f2a19c;
+--ok:#7fd49a;--okb:#1d3526;--mid:#e8c277;--midb:#3a2f17}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:12px 18px 64px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--card);font-size:14px}
+nav.top a{color:var(--acc);text-decoration:none}nav.top a:hover{text-decoration:underline}
+a{color:var(--acc)}
+h1{font-size:26px;line-height:1.25;margin:20px 0 6px}
+h2{font-size:20px;margin:36px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+.lead{color:var(--mut);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{display:block;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--acc)}.card b{display:block;color:var(--acc);margin-bottom:4px}.card span{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--head);font-weight:600}tr:last-child td{border-bottom:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:14px 0}figcaption{color:var(--mut);font-size:14px}
+svg text{fill:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.axis{stroke:var(--line)}.bar{fill:var(--bar)}.tgt{stroke:var(--tgt)}.tgtt{fill:var(--tgt)}.mut{fill:var(--mut)}svg text.in{fill:var(--bg)}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:14px 0;counter-reset:s}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-size:14px;position:relative}
+.step b{display:block;font-size:15px;margin-bottom:2px}
+.arrow{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:20px}
+.loop{margin:6px 0 0;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--mut)}
+@media(max-width:640px){.flow{flex-direction:column}.step{flex:0 0 auto}.arrow{flex-basis:26px;transform:rotate(90deg)}}
+.limits li{margin:8px 0}
+.box{border:1px solid var(--line);border-left:4px solid var(--mid);background:var(--card);border-radius:8px;padding:10px 14px;margin:12px 0}
+.small{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<nav class="top"><b>Régis audit</b><a href="index.html" aria-current="page">Summary</a><a href="prototype/index.html">Prototype</a><a href="report/index.html">Final report (FR)</a><a href="comparison/index.html">Comparison</a></nav>
+<main>
+
+<h1>Régis audit: lease registration</h1>
+<p class="lead">An AI test user audited the lease-registration feature of a property-management product. This page sums up the result and compares it with an earlier human analysis.</p>
+
+<h2 id="what">What this is</h2>
+<p>« Régis » is an AI robot that acts as a new property manager. He used the product like a person. Then he wrote a report.</p>
+<p>The feature under test is <b>lease registration</b>: the federal registration (MyRent) and the Brussels regional registration (IRISbox).</p>
+<p>A human team had already analysed the same feature (« Prototype V5 »). Their conclusions are the answer key. We scored Régis's report against it.</p>
+<ul>
+<li>Target: product branch 19.1, commit <code>cab0229972</code>.</li>
+<li>Only local fake providers. Only demo data. No real authority received anything.</li>
+<li>23 sessions in 3 rounds (8, 11 and 4 sessions). Each session took a few minutes.</li>
+</ul>
+
+<h2 id="parts">The three parts</h2>
+<div class="cards">
+<a class="card" href="prototype/index.html"><b>Prototype</b><span>The screens Régis proposes, built from his audit.</span></a>
+<a class="card" href="report/index.html"><b>Final report (French)</b><span>Régis's full report after round 3, with the annex of inventories.</span></a>
+<a class="card" href="comparison/index.html"><b>Comparison</b><span>Point by point, Régis against the human answer key.</span></a>
+</div>
+
+<h2 id="score">Score per round</h2>
+<p>The answer key has 69 points. They weigh 140 points in total. The target was 80 %.</p>
+<div class="tw"><table>
+<thead><tr><th>Round</th><th class="n">Sessions</th><th class="n">Weighted points</th><th class="n">Score</th><th>Target 80 %</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="n">8</td><td class="n">55.5 / 140</td><td class="n">39.6 %</td><td>not reached</td></tr>
+<tr><td>2</td><td class="n">11</td><td class="n">80 / 140</td><td class="n">57.1 %</td><td>not reached</td></tr>
+<tr><td>3</td><td class="n">4</td><td class="n">102 / 140</td><td class="n">72.9 %</td><td>not reached</td></tr>
+</tbody></table></div>
+
+<figure>
+<svg viewBox="0 0 600 270" width="100%" role="img" aria-labelledby="chart-t chart-d">
+<title id="chart-t">Score per round</title>
+<desc id="chart-d">Round 1: 39.6 %. Round 2: 57.1 %. Round 3: 72.9 %. The target line is at 80 %.</desc>
+<g font-size="17">
+<line class="axis" x1="70" y1="230" x2="580" y2="230" stroke-width="2"/>
+<line class="axis" x1="70" y1="30" x2="580" y2="30" stroke-width="1"/>
+<line class="axis" x1="70" y1="130" x2="580" y2="130" stroke-width="1"/>
+<text x="60" y="236" text-anchor="end" class="mut">0 %</text>
+<text x="60" y="136" text-anchor="end" class="mut">50 %</text>
+<text x="60" y="36" text-anchor="end" class="mut">100 %</text>
+<rect class="bar" x="110" y="150.8" width="100" height="79.2" rx="3"/>
+<rect class="bar" x="275" y="115.8" width="100" height="114.2" rx="3"/>
+<rect class="bar" x="440" y="84.2" width="100" height="145.8" rx="3"/>
+<text x="160" y="176" text-anchor="middle" font-weight="600" class="in">39.6 %</text>
+<text x="325" y="141" text-anchor="middle" font-weight="600" class="in">57.1 %</text>
+<text x="490" y="110" text-anchor="middle" font-weight="600" class="in">72.9 %</text>
+<line class="tgt" x1="70" y1="70" x2="580" y2="70" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="578" y="62" text-anchor="end" class="tgtt">target 80 %</text>
+<text x="160" y="256" text-anchor="middle">Round 1</text>
+<text x="325" y="256" text-anchor="middle">Round 2</text>
+<text x="490" y="256" text-anchor="middle">Round 3</text>
+</g>
+</svg>
+<figcaption>Share of the 140 weighted points earned after each round. The target was not reached.</figcaption>
+</figure>
+
+<p><b>Round 3 verdicts:</b> found 34, raised 11, partly 18, missed 6.</p>
+<div class="tw"><table>
+<thead><tr><th>Round 3, by kind of point</th><th class="n">Earned / max</th></tr></thead>
+<tbody>
+<tr><td>Legal</td><td class="n">13 / 14</td></tr>
+<tr><td>Product issue</td><td class="n">70 / 90</td></tr>
+<tr><td>Decision</td><td class="n">6 / 9</td></tr>
+<tr><td>Improvement</td><td class="n">13 / 27</td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>Round 3, by how a point can be reached</th><th class="n">Earned / max</th></tr></thead>
+<tbody>
+<tr><td>Legal search</td><td class="n">17 / 19</td></tr>
+<tr><td>Reading the code</td><td class="n">69.5 / 96</td></tr>
+<tr><td>Using the product</td><td class="n">57 / 83</td></tr>
+<tr><td>Decisions with no source</td><td class="n">6 / 9</td></tr>
+</tbody></table></div>
+<p class="small">A point can count in more than one way, so the second table does not add up to 140.</p>
+
+<h2 id="beyond">What Régis found beyond the human reference</h2>
+<p>Régis reported <b>116 items</b> that the human reference does not cover. Nobody has judged them yet. Here are some significant ones, in neutral words. We kept only items that no point of the <a href="comparison/index.html">comparison</a> covers.</p>
+<ol>
+<li>The rent indexation never checks whether the lease is registered. In Brussels and Wallonia, indexation needs a registered lease. So the product can ask for an indexation that is not due.</li>
+<li>The rent amount shown on the federal form is not the amount that is sent.</li>
+<li>The lease shows « no inventory yet » even when an inventory PDF is attached. Only expert missions are counted.</li>
+<li>The daily regional job stops at the first error. The next requests do not get their certificates.</li>
+<li>A one-off job that restores regional dates is still active. Where it ran, it rewrote registration dates with the date of the first document.</li>
+<li>The daily federal job is reloaded at each module update. A local change to it (interval, stop) is lost.</li>
+<li>Legal gap: the Region keeps a request that is not finalised for 90 days only. The product gives no warning.</li>
+</ol>
+<p class="small">Details, code references and proposals: see the <a href="report/index.html">final report</a>.</p>
+
+<h2 id="missed">What Régis missed and why</h2>
+<p>After round 3, 6 points were missed and 18 were only partly found.</p>
+<ul>
+<li>The weakest kind is <b>improvements</b>: 13 of 27 weighted points. In most cases Régis saw the defect. But he did not reach the improvement that the human team designed.</li>
+<li>Two missed points are product issues: completing a manual registration, and updating tenant lists on the regional platform.</li>
+<li>One missed point is a decision with no source: the policy for repairing existing addresses.</li>
+</ul>
+<p>Why 33 points do not earn full weight:</p>
+<div class="tw"><table>
+<thead><tr><th>Reason</th><th class="n">Points</th></tr></thead>
+<tbody>
+<tr><td>Seen, but the conclusion was not drawn</td><td class="n">26</td></tr>
+<tr><td>Decision not raised</td><td class="n">4</td></tr>
+<tr><td>Not explored</td><td class="n">1</td></tr>
+<tr><td>Code not read</td><td class="n">1</td></tr>
+<tr><td>Out of scope</td><td class="n">1</td></tr>
+</tbody></table></div>
+
+<h2 id="training">How the training worked</h2>
+<div class="flow" aria-label="Training loop">
+<div class="step"><b>1. Sessions</b>Régis uses the product in short scenarios.</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><b>2. Report</b>Code reading, a legal check from official sources, and critics who review the report.</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><b>3. Scorer</b>The only agent that sees the human answer key. It scores the report.</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><b>4. Coach</b>Receives only the <i>topics</i> that were missed, never the conclusions. Teaches generic habits.</div>
+</div>
+<div class="loop">↺ Then the next round starts. Round 2 added new scenarios to widen the exploration. Round 3 added a « conclusion pass » to the report stage.</div>
+
+<h2 id="limits">Limits</h2>
+<ol type="a" class="limits">
+<li><b>Not fully blind.</b> The scenarios of round 1 were <b>not</b> written blind to the human analysis: their author had read it. So this score over-states what a fully blind run would give. The next audit (another feature) is the first fully blind test.</li>
+<li><b>Round 3 gain.</b> The gain of round 3 comes mostly from a deeper report stage on the same recordings, not from new sessions.</li>
+<li><b>Code findings not replayed.</b> Most code findings were read in the code and not replayed in a session. The report marks them.</li>
+<li><b>Test pack errors.</b> Some checks of the test pack measured the modification date of a record instead of its value. This gave false « wrong » results in 4 sessions. They are listed as corrections to the test pack.</li>
+<li><b>Safety.</b> All provider calls went to local fakes. No AI feature of the product was reached. But the test browser loaded a third-party maps autocomplete script in 22 of 23 sessions. It received the street text typed for fictional demo addresses. This must be closed before the next audit.</li>
+<li><b>Safety gap fixed before round 1.</b> The proxy did not block the product's AI assistant after a button was renamed. The pre-flight safety test caught it, and it was fixed.</li>
+<li><b>Target not reached.</b> The 80 % target was not reached. Three rounds was the planned maximum.</li>
+<li><b>Security findings.</b> Security-related findings are not published here.</li>
+</ol>
+
+<h2 id="not-verified">Not verified</h2>
+<ul>
+<li>The 116 items beyond the human reference have not been judged by a person.</li>
+<li>Most code findings were not replayed in the product (see limit c).</li>
+<li>The official legal sources were read by the legal-check agent. They were not re-read by a person for this page.</li>
+<li>Some legal points stay open in the report (for example the amount of the late fine and the rule for a property abroad).</li>
+<li>The scores are training measurements on a test bench. They are not a quality rate of the product.</li>
+</ul>
+
+<p class="small" style="margin-top:36px">Demo data and simulated services only. Names of people, tickets, tasks, local paths and internal hosts were removed from the published pages.</p>
+</main>
+</body>
+</html>
